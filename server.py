@@ -10,7 +10,9 @@ DEFAULT_STATIC_DIR = Path(__file__).resolve().parent
 
 ROUTES = {
     "/": "index.html",
+    "/index.html": "index.html",
     "/flowers": "lily.html",
+    "/lily.html": "lily.html",
 }
 
 

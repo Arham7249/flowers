@@ -31,18 +31,19 @@ class BouquetServerTests(unittest.TestCase):
             body = response.read().decode("utf-8")
 
         self.assertIn(DEDICATION_TEXT, body)
-        self.assertIn('href="/flowers"', body)
+        self.assertIn('href="lily.html"', body)
         self.assertNotIn('<canvas id="gl"></canvas>', body)
 
     def test_flowers_page_serves_bouquet_controls(self):
-        with urllib.request.urlopen(f"http://127.0.0.1:{self.port}/flowers") as response:
-            self.assertEqual(response.status, 200)
-            self.assertIn("text/html", response.headers.get("Content-Type", ""))
-            body = response.read().decode("utf-8")
+        for path in ("/flowers", "/lily.html"):
+            with urllib.request.urlopen(f"http://127.0.0.1:{self.port}{path}") as response:
+                self.assertEqual(response.status, 200)
+                self.assertIn("text/html", response.headers.get("Content-Type", ""))
+                body = response.read().decode("utf-8")
 
-        self.assertIn('<canvas id="gl"></canvas>', body)
-        self.assertIn("pointermove", body)
-        self.assertIn("keydown", body)
+            self.assertIn('<canvas id="gl"></canvas>', body)
+            self.assertIn("pointermove", body)
+            self.assertIn("keydown", body)
 
     def test_unknown_path_returns_404(self):
         with self.assertRaises(urllib.error.HTTPError) as ctx:
