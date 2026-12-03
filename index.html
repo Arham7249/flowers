@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flowers for Sea</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{
+    margin:0;
+    height:100%;
+    background:radial-gradient(circle at 50% 42%, #0d3b4c 0%, #07192e 52%, #030a16 100%);
+    color:#e6f9fa;
+    font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    overflow:hidden;
+  }
+  .page{
+    min-height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+  .card{
+    max-width:620px;
+    width:100%;
+    padding:clamp(32px,6vw,56px) clamp(24px,5vw,48px);
+    text-align:center;
+    background:rgba(6,20,38,0.78);
+    border:1px solid rgba(45,212,191,0.32);
+    border-radius:20px;
+    box-shadow:0 20px 60px rgba(2,8,18,0.82),0 0 48px rgba(20,184,166,0.16);
+    backdrop-filter:blur(10px);
+  }
+  .dedication{
+    margin:0 0 32px;
+    font-family:"Caveat","Segoe Script","Bradley Hand","Lucida Handwriting",cursive;
+    font-size:clamp(1.75rem,4vw,2.4rem);
+    font-weight:500;
+    line-height:1.42;
+    letter-spacing:0.01em;
+    color:rgba(230,249,250,0.96);
+    text-shadow:0 2px 14px rgba(3,10,22,0.9),0 0 24px rgba(45,212,191,0.28);
+  }
+  .reveal-btn{
+    display:inline-block;
+    padding:14px 30px;
+    border-radius:999px;
+    border:1px solid rgba(94,234,212,0.45);
+    background:linear-gradient(135deg, rgba(13,148,136,0.94), rgba(20,184,166,0.9));
+    color:#f0fdfa;
+    font-family:inherit;
+    font-size:1rem;
+    letter-spacing:0.04em;
+    text-decoration:none;
+    cursor:pointer;
+    box-shadow:0 8px 26px rgba(13,148,136,0.38);
+    transition:transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  }
+  .reveal-btn:hover,
+  .reveal-btn:focus-visible{
+    transform:translateY(-2px);
+    box-shadow:0 12px 32px rgba(45,212,191,0.48);
+    filter:brightness(1.08);
+    outline:none;
+  }
+  .reveal-btn:active{
+    transform:translateY(0);
+  }
+</style>
+</head>
+<body>
+  <main class="page">
+    <section class="card" aria-label="Dedication">
+      <p class="dedication">here is a little surprise for my sweet angel for all the busy schedule and hard work she puts</p>
+      <a class="reveal-btn" href="/flowers">Open your flowers</a>
+    </section>
+  </main>
+</body>
+</html>

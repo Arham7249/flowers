@@ -7,30 +7,32 @@
 <style>
   html,body{margin:0;height:100%;background:#000;overflow:hidden}
   canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
-  .dedication{
+  .back-link{
     position:fixed;
-    top:clamp(18px,4vh,40px);
-    left:50%;
-    transform:translateX(-50%);
-    width:min(90vw,640px);
-    padding:12px 20px;
-    text-align:center;
-    pointer-events:none;
-    user-select:none;
+    top:16px;
+    left:16px;
     z-index:10;
-    color:rgba(255,235,242,0.92);
-    font-family:Georgia,"Times New Roman",serif;
-    font-size:clamp(0.95rem,2vw,1.2rem);
-    font-style:italic;
-    line-height:1.5;
-    letter-spacing:0.02em;
-    text-shadow:0 2px 14px rgba(0,0,0,0.9),0 0 24px rgba(242,84,133,0.28);
+    padding:8px 14px;
+    border-radius:999px;
+    border:1px solid rgba(255,235,242,0.18);
+    background:rgba(0,0,0,0.45);
+    color:rgba(255,235,242,0.68);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:0.85rem;
+    text-decoration:none;
+    transition:color 0.2s ease,border-color 0.2s ease,background 0.2s ease;
+  }
+  .back-link:hover,.back-link:focus-visible{
+    color:rgba(255,235,242,0.96);
+    border-color:rgba(242,84,133,0.45);
+    background:rgba(18,6,12,0.75);
+    outline:none;
   }
 </style>
 </head>
 <body>
 <canvas id="gl"></canvas>
-<p class="dedication" aria-label="Dedication">here is a little surprise for my sweet angel for all the busy schedule and hard work she puts</p>
+<a class="back-link" href="/">&larr; Back</a>
 <script>
 
 const TAU = Math.PI * 2;

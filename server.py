@@ -8,13 +8,20 @@ from pathlib import Path
 DEFAULT_STATIC_DIR = Path(__file__).resolve().parent
 
 
+ROUTES = {
+    "/": "index.html",
+    "/flowers": "lily.html",
+}
+
+
 def make_handler(static_dir: Path):
     """Create a request handler bound to the given static directory."""
 
     class BouquetRequestHandler(BaseHTTPRequestHandler):
         def do_GET(self):
-            if self.path == "/":
-                html_path = static_dir / "lily.html"
+            filename = ROUTES.get(self.path)
+            if filename is not None:
+                html_path = static_dir / filename
                 content = html_path.read_bytes()
                 self.send_response(200)
                 self.send_header("Content-Type", "text/html; charset=utf-8")

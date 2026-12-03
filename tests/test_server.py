@@ -24,20 +24,23 @@ class BouquetServerTests(unittest.TestCase):
         self.server.server_close()
         self.thread.join(timeout=2)
 
-    def test_root_serves_bouquet_page_with_http_200(self):
+    def test_root_serves_dedication_page_with_reveal_link(self):
         with urllib.request.urlopen(f"http://127.0.0.1:{self.port}/") as response:
             self.assertEqual(response.status, 200)
             self.assertIn("text/html", response.headers.get("Content-Type", ""))
             body = response.read().decode("utf-8")
 
-        self.assertIn('<canvas id="gl"></canvas>', body)
+        self.assertIn(DEDICATION_TEXT, body)
+        self.assertIn('href="/flowers"', body)
+        self.assertNotIn('<canvas id="gl"></canvas>', body)
 
-    def test_root_displays_dedication_without_blocking_bouquet_controls(self):
-        with urllib.request.urlopen(f"http://127.0.0.1:{self.port}/") as response:
+    def test_flowers_page_serves_bouquet_controls(self):
+        with urllib.request.urlopen(f"http://127.0.0.1:{self.port}/flowers") as response:
+            self.assertEqual(response.status, 200)
+            self.assertIn("text/html", response.headers.get("Content-Type", ""))
             body = response.read().decode("utf-8")
 
-        self.assertIn(DEDICATION_TEXT, body)
-        self.assertIn("pointer-events:none", body.replace(" ", ""))
+        self.assertIn('<canvas id="gl"></canvas>', body)
         self.assertIn("pointermove", body)
         self.assertIn("keydown", body)
 
