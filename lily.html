@@ -3,14 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lily Point-Lines</title>
+<title>Flowers for Sea</title>
 <style>
   html,body{margin:0;height:100%;background:#000;overflow:hidden}
   canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+  .dedication{
+    position:fixed;
+    top:clamp(18px,4vh,40px);
+    left:50%;
+    transform:translateX(-50%);
+    width:min(90vw,640px);
+    padding:12px 20px;
+    text-align:center;
+    pointer-events:none;
+    user-select:none;
+    z-index:10;
+    color:rgba(255,235,242,0.92);
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:clamp(0.95rem,2vw,1.2rem);
+    font-style:italic;
+    line-height:1.5;
+    letter-spacing:0.02em;
+    text-shadow:0 2px 14px rgba(0,0,0,0.9),0 0 24px rgba(242,84,133,0.28);
+  }
 </style>
 </head>
 <body>
 <canvas id="gl"></canvas>
+<p class="dedication" aria-label="Dedication">here is a little surprise for my sweet angel for all the busy schedule and hard work she puts</p>
 <script>
 
 const TAU = Math.PI * 2;
